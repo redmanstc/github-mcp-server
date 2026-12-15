@@ -14,7 +14,7 @@ var requirements = map[string]toolRequirements{
 	},
 	"codebase-exploration": {
 		required: [][]string{{"get_file_contents"}, {"search_code"}},
-		optional: []string{"get_file_blame", "get_repository_tree", "list_branches", "list_tags", "list_commits", "get_commit", "search_commits", "get_tag"},
+		optional: []string{"get_file_blame", "get_repository_tree", "list_branches", "list_tags", "list_commits", "get_commit", "search_commits", "get_tag", "get_source_batch"},
 	},
 	"copilot-task-delegation": {
 		required: [][]string{{"issue_read"}, {"assign_copilot_to_issue", "assign_copilot_to_issue_with_intent"}},
