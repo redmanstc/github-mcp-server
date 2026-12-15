@@ -42,3 +42,19 @@ jobs:
 
       - name: Build
         run: go build -v ./cmd/github-mcp-server
+
+      - name: Test artifact packaging
+        run: node --test script/package-binary.test.mjs
+
+      - name: Package verified candidate
+        if: github.event_name == 'push' && github.ref == 'refs/heads/agent/oa05c-sha256-native'
+        run: node script/package-binary.mjs
+
+      - name: Upload verified candidate
+        if: github.event_name == 'push' && github.ref == 'refs/heads/agent/oa05c-sha256-native'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: oa05f-candidate-${{ matrix.os }}-${{ github.sha }}
+          path: dist-oa05f/
+          if-no-files-found: error
+          retention-days: 7
